@@ -1,0 +1,10 @@
+a.out
+res
+lib/my/libmy.a
+unit_tests*
+vgcore*
+obj/
+/main.c
+.idea/
+.vscode/
+nix-cmake
