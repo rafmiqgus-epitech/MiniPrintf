@@ -8,6 +8,8 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 #include "../include/mini_printf.h"
+#include "../include/my.h"
+#include <stdio.h>
 
 void redirect_all_std(void)
 {
@@ -113,7 +115,9 @@ Test(mini_printf, test_percent_with_formats, .init = redirect_all_std)
 
 Test(mini_printf, test_return_value)
 {
+    char *str = "test";
     int ret = mini_printf("test");
+    printf("%d", ret);
 
-    cr_assert_eq(ret, 0);
+    cr_assert_eq(ret, my_strlen(str));
 }

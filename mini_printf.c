@@ -8,6 +8,7 @@
 #include <stdarg.h>
 #include "include/my.h"
 #include "include/mini_printf.h"
+#include <stddef.h>
 #include <stdlib.h>
 #include <unistd.h>
 
@@ -26,7 +27,7 @@ static size_t get_format_size(const char *format, va_list list)
             size++;
         }
     }
-    return size + 1;
+    return size;
 }
 
 static void free_all(char *res, va_list args, va_list args_tmp)
@@ -53,10 +54,12 @@ int mini_printf(const char *format, ...)
     va_list args;
     va_list args_tmp;
     char *res;
+    size_t output_size;
 
     va_start(args, format);
     va_start(args_tmp, format);
-    res = malloc(get_format_size(format, args_tmp));
+    output_size = get_format_size(format, args_tmp);
+    res = malloc(output_size + 1);
     if (!res) {
         free_all(res, args, args_tmp);
         return -1;
@@ -65,5 +68,5 @@ int mini_printf(const char *format, ...)
     fill_buffer(res, format, args);
     (void)write(1, res, my_strlen(res));
     free_all(res, args, args_tmp);
-    return my_strlen(res);
+    return output_size;
 }
