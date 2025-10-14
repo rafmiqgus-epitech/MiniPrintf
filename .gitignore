@@ -8,3 +8,4 @@ obj/
 .idea/
 .vscode/
 nix-cmake
+Makefile
