@@ -10,6 +10,7 @@
 size_t my_intlen(int nb)
 {
     size_t len = 0;
+
     if (nb <= 0) {
         len++;
         nb = -nb;
