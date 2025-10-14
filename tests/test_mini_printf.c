@@ -111,7 +111,7 @@ Test(mini_printf, test_percent_with_formats, .init = redirect_all_std)
     cr_assert_stdout_eq_str("Progress: 50% of 100");
 }
 
-Test(mini_printf, test_return_value)
+Test(mini_printf, test_return_value, .init = redirect_all_std)
 {
     char *str = "test";
     int ret = mini_printf("test");
