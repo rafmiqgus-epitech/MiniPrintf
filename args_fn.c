@@ -15,33 +15,16 @@ int invalid_flag_check(const char *format)
     if (format[0] == '%' && !(format[1] == 'c' ||
             format[1] == 's' ||
             format[1] == 'd' ||
-            format[1] == 'i')) {
+            format[1] == 'i' ||
+            format[1] == '%')) {
         return 1;
     }
     return 0;
 }
 
-static size_t count_int_digits(int n)
-{
-    size_t count = 0;
-
-    if (n == 0)
-        return 1;
-    if (n < 0) {
-        count++;
-        n = -n;
-    }
-    while (n != 0) {
-        n /= 10;
-        count++;
-    }
-    return count;
-}
-
 size_t get_flag_size(char c, va_list list)
 {
     size_t size = 0;
-    int num;
 
     switch (c) {
         case 'c':
@@ -55,11 +38,20 @@ size_t get_flag_size(char c, va_list list)
         case 'i':
             size = my_intlen(va_arg(list, int));
             break;
-        default:
-            return size;
+        case '%':
+            size = 1;
             break;
     }
     return size;
+}
+
+static char *fill_char(char c)
+{
+    char *arg = malloc(sizeof(char) * 2);
+
+    arg[1] = 0;
+    arg[0] = c;
+    return arg;
 }
 
 char *get_flag_str(char c, va_list list)
@@ -68,9 +60,7 @@ char *get_flag_str(char c, va_list list)
 
     switch (c) {
         case 'c':
-            arg = malloc(sizeof(char) * 2);
-            arg[1] = 0;
-            arg[0] = va_arg(list, int);
+            arg = fill_char(va_arg(list, int));
             break;
         case 's':
             arg = va_arg(list, char *);
@@ -79,9 +69,11 @@ char *get_flag_str(char c, va_list list)
         case 'i':
             arg = my_itoa(va_arg(list, int));
             break;
+        case '%':
+            arg = fill_char('%');
+            break;
         default:
             return NULL;
-            break;
     }
     return arg;
 }

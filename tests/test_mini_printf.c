@@ -65,8 +65,8 @@ Test(mini_printf, test_empty_format, .init = redirect_all_std)
 
 Test(mini_printf, test_mixed_formats, .init = redirect_all_std)
 {
-    mini_printf("%c %s %d %i", 'A', "test", 42, -10);
-    cr_assert_stdout_eq_str("A test 42 -10");
+    mini_printf("%c %s %d %i %%", 'A', "test", 42, -10);
+    cr_assert_stdout_eq_str("A test 42 -10 %");
 }
 
 Test(mini_printf, test_format_with_text, .init = redirect_all_std)
@@ -87,8 +87,33 @@ Test(mini_printf, test_format_at_end, .init = redirect_all_std)
     cr_assert_stdout_eq_str("Result: 100");
 }
 
+Test(mini_printf, test_percent_escape, .init = redirect_all_std)
+{
+    mini_printf("%%");
+    cr_assert_stdout_eq_str("%");
+}
+
+Test(mini_printf, test_multiple_percent_escapes, .init = redirect_all_std)
+{
+    mini_printf("%%%%");
+    cr_assert_stdout_eq_str("%%");
+}
+
+Test(mini_printf, test_percent_with_text, .init = redirect_all_std)
+{
+    mini_printf("100%% complete");
+    cr_assert_stdout_eq_str("100% complete");
+}
+
+Test(mini_printf, test_percent_with_formats, .init = redirect_all_std)
+{
+    mini_printf("Progress: %d%% of %d", 50, 100);
+    cr_assert_stdout_eq_str("Progress: 50% of 100");
+}
+
 Test(mini_printf, test_return_value)
 {
     int ret = mini_printf("test");
+
     cr_assert_eq(ret, 0);
 }
