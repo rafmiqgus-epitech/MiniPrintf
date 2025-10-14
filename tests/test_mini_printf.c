@@ -8,7 +8,6 @@
 #include <criterion/criterion.h>
 #include <criterion/redirect.h>
 #include "../include/mini_printf.h"
-#include "../include/my.h"
 
 void redirect_all_std(void)
 {

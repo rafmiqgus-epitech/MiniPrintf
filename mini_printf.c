@@ -6,7 +6,6 @@
 */
 
 #include <stdarg.h>
-#include "include/my.h"
 #include "include/mini_printf.h"
 #include <stddef.h>
 #include <stdlib.h>

@@ -8,7 +8,7 @@
 #include <stdarg.h>
 #include <stdlib.h>
 #include <unistd.h>
-#include "include/my.h"
+#include "include/mini_printf.h"
 
 int invalid_flag_check(const char *format)
 {
