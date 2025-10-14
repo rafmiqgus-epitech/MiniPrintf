@@ -65,5 +65,5 @@ int mini_printf(const char *format, ...)
     fill_buffer(res, format, args);
     (void)write(1, res, my_strlen(res));
     free_all(res, args, args_tmp);
-    return 0;
+    return my_strlen(res);
 }
